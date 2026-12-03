@@ -31,4 +31,18 @@ function displayPets(pets) {
     };
 }
 
+function Pet(name, age, breed, gender, service){
+    this.name = name
+    this.age = age
+    this.breed = breed
+    this.gender = gender
+    this.service = service
+}
+
+let pet4 = new Pet("Tony", 4, "Husky", "male", "Wash");
+let pet5 = new Pet("Trina", 2, "Sphinx", "female", "Cut");
+let pet6 = new Pet("Charles", 1, "German Shepherd", "male", "Wash");
+
+pets.push(pet4, pet5, pet6);
+
 displayPets(pets);

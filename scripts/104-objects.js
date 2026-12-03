@@ -54,3 +54,65 @@ let sentenceContainer = document.getElementById("sentence");
 sentenceContainer.innerHTML = 
     `<li> Student 1: ${student2.name}</li>
     <li> Student 2: ${student3.name}</li>`
+
+// ---------ARRAYS RECAP--------
+//1. Define the array -> []
+
+let studentsList = ["Justin", "Desiree", "Vladimir", "Andrew", "Fernanda"];
+
+//2. Access an item -> [index]
+
+studentsList[0]; // -> Justin
+console.log(studentsList[2]);
+console.log(studentsList[1]);
+
+// 3. Travel an array -> for loop
+
+for(let i = 0; i < studentsList.length; i++){
+    console.log(studentsList[i]);
+}
+
+// 4. Array of objects
+
+let professorsList = [
+    {
+        name: "Samantha",
+        email: "sjimenez@sdgku.edu",
+        age: 36
+    },
+    {
+        name: "Fernanda",
+        email: "fmurillo@sdgku.edu",
+        age: 29
+    },
+    {
+        name: "Adrian",
+        email: "arodriguez@sdgku.edu",
+        age: 38
+    }
+];
+
+
+// Excercise:
+// Log the first professor's name to the console
+// log the third professor's age
+// log this sentence with the first professor's information
+// `Hey, this is _____ and my email is ______.`
+
+console.log(professorsList[0].name);
+console.log(professorsList[2].age);
+console.log(`Hey, this is ${professorsList[2].name} and my email is ${professorsList[2].email}.`)
+
+// -------Object Constructor-------
+
+function Student(name, email, cohort){
+    this.name = name
+    this.email = email
+    this.cohort = cohort
+}
+
+// 1. Create an object using the constructor function
+
+let student4 = new Student("walter", "wwhite@sdgku.edu", 73);
+
+console.log(student4)
