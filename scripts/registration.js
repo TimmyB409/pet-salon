@@ -1,36 +1,3 @@
-let pet1 = {
-    name: "Suzy",
-    Age: 3,
-    Gender: "Female",
-    Service: "Wash",
-    Breed: "French Bulldog"
-}
-
-let pet2 = {
-    name: "Frank",
-    Age: 1,
-    Gender: "Male",
-    Service: "Cut",
-    Breed: "Persian"
-}
-
-let pet3 = {
-    name: "Carol",
-    Age: 2,
-    Gender: "Female",
-    Service: "Wash",
-    Breed: "Golden Retreiver"
-}
-
-let pets = [pet1, pet2, pet3];
-
-function displayPets(pets) {
-    let registeredPetsContainer = document.getElementById("registered-pets");
-    for(let i = 0; i < pets.length; i++){
-        registeredPetsContainer.innerHTML += `<li>${pets[i].name}</li>`
-    };
-}
-
 function Pet(name, age, breed, gender, service){
     this.name = name
     this.age = age
@@ -39,10 +6,65 @@ function Pet(name, age, breed, gender, service){
     this.service = service
 }
 
-let pet4 = new Pet("Tony", 4, "Husky", "male", "Wash");
-let pet5 = new Pet("Trina", 2, "Sphinx", "female", "Cut");
-let pet6 = new Pet("Charles", 1, "German Shepherd", "male", "Wash");
+function registerPet(event){
+    event.preventDefault();
 
-pets.push(pet4, pet5, pet6);
+    let petName = document.getElementById("petName");
+    let petAge = document.getElementById("petAge");
+    let petBreed = document.getElementById("petBreed");
+    let petGender = document.getElementById("petGender");
+    let petService = document.getElementById("petService");
 
-displayPets(pets);
+    let pet = new Pet(petName.value, petAge.value, petBreed.value, petGender.value, petService.value);
+
+    const values = Object.values(pet);
+    const elements = [petName, petAge, petBreed, petGender, petService];
+    let row = document.createElement("tr");
+    let missingValues = false;
+
+    for(let i = 0; i < values.length; i++){
+        row.innerHTML += `<td>${values[i]}</td>`;
+        if(values[i] == ""){
+            missingValues = true;
+            if(!elements[i].nextElementSibling){
+                let required = document.createElement("p");
+                required.style = "color: red"
+                required.innerHTML = "This field is required"
+                elements[i].after(required)
+            }
+        }
+    }
+
+    if(missingValues){
+        return;
+    }else{
+        let deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("btn",  "btn-danger");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", (event) => {
+            removeRow(event.currentTarget);
+        });
+        let deleteTd = document.createElement("td");
+        deleteTd.append(deleteBtn);
+        row.append(deleteTd)
+
+        document.getElementById("tableBody").append(row)
+        for(let i = 0; i < elements.length; i++){
+            if(elements[i].nextElementSibling){
+                elements[i].nextElementSibling.remove();
+            }
+        }
+    }
+
+    document.getElementById("petName").value = "";
+    document.getElementById("petAge").value = "";
+    document.getElementById("petBreed").value = "";
+    document.getElementById("petGender").text = "Select a gender";
+    document.getElementById("petGender").value = "";
+    document.getElementById("petService").text = "Select a service";
+    document.getElementById("petService").value = "";
+}
+
+function removeRow(button){
+    button.parentElement.parentElement.remove();
+}

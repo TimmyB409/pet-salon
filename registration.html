@@ -38,19 +38,75 @@
               <a class="nav-link active" href="registration.html">Registration</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+              <a class="nav-link disabled" aria-disabled="true" hidden>Disabled</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
-    <h1>Registration</h1>
 
-    <section>
+    <section class="m-5">
+        <h1>Registration</h1>
+
+        <form class="m-4 border p-4 bg-light rounded">
+            <div class="mb-3 ">
+                <label class="form-label">Name</label>
+                <input type="text" placeholder="Ex: Suzy" class="form-control" id="petName">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Age</label>
+                <input type="number" placeholder="Ex: 3" step="any" class="form-control" id="petAge">
+            </div>
+
+            <div class="mb-3 ">
+                <label class="form-label">Breed</label>
+                <input type="text" placeholder="Ex: Golden Retriever" class="form-control" id="petBreed">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Gender</label>
+                <select class="form-select" id="petGender">
+                    <option selected disabled hidden value="">Select a gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Service</label>
+                <select class="form-select" id="petService">
+                    <option selected disabled hidden value="">Select a service</option>
+                    <option value="Bath">Bath</option>
+                    <option value="Haircut">Haircut</option>
+                    <option value="Coat Treatment">Coat Treating</option>
+                    <option value="Massage">Massage</option>
+                </select>
+            </div>
+
+            <div class="mb-3 d-flex justify-content-end gap-3">
+                <button type="submit" class="btn btn-primary" onclick="registerPet(event)">Register</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="m-5">
         <h2>Registered Pets</h2>
-        <div>
-            <ol id="registered-pets"></ol>
-        </div>
+
+        <table class="table mt-4">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Breed</th>
+                <th>Gender</th>
+                <th>Service</th>
+                <th>Delete</th>
+            </tr>
+
+            <tbody id="tableBody">
+            </tbody>
+        </table>
     </section>
 
     <script
