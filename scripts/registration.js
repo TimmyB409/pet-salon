@@ -24,7 +24,7 @@ function registerPet(event){
 
     for(let i = 0; i < values.length; i++){
         row.innerHTML += `<td>${values[i]}</td>`;
-        if(values[i] == ""){
+        if(values[i].trim(" ") == ""){
             missingValues = true;
             if(!elements[i].nextElementSibling){
                 let required = document.createElement("p");
@@ -66,5 +66,7 @@ function registerPet(event){
 }
 
 function removeRow(button){
-    button.parentElement.parentElement.remove();
+    if(confirm("Are you sure you want to remove this registraion?")){
+        button.parentElement.parentElement.remove();
+    }   
 }

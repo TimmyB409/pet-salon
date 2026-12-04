@@ -18,6 +18,7 @@ function registerProduct(event){
         <td>${product.name}</td>
         <td>${product.price}</td>
         <td>${product.category}</td>
+        <td><button class="btn btn-danger">Delete</button></td>;
     `;
     document.getElementById("tableBody").append(row)
 
